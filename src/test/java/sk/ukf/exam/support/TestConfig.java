@@ -108,6 +108,11 @@ public final class TestConfig {
                     "base.url musí byť HTTP(S) adresa");
         }
         String result = uri.toASCIIString();
-        return result.endsWith("/") ? result : result + "/";
+        String path = uri.getPath() == null ? "" : uri.getPath();
+        boolean looksLikeFile = path.matches(".*\\.[A-Za-z0-9]+$");
+        if (!looksLikeFile && !result.endsWith("/")) {
+            result = result + "/";
+        }
+        return result;
     }
 }
