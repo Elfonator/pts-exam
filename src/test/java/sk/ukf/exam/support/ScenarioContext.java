@@ -13,16 +13,24 @@ public final class ScenarioContext {
     public static ScenarioContext get() {
         ScenarioContext context = CURRENT.get();
         if (context == null) {
-            throw new IllegalStateException("ScenarioContext nie je inicializovaný. Skontrolujte Hooks.");
+            throw new IllegalStateException("ScenarioContext nie je inicializovaný. Skontrolujte Hooks alebo BrowserTest.");
         }
         return context;
     }
 
-    static void set(ScenarioContext context) {
+    public static void start() {
+        ScenarioContext context = new ScenarioContext();
+        context.config = TestConfig.load();
+        context.driver = BrowserFactory.create(context.config);
+        context.wait = new WebDriverWait(context.driver, context.config.timeout);
         CURRENT.set(context);
     }
 
-    static void clear() {
+    public static void stop() {
+        ScenarioContext context = get();
+        if (context.driver != null) {
+            context.driver.quit();
+        }
         CURRENT.remove();
     }
 }
