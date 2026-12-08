@@ -17,6 +17,7 @@ public final class TestConfig {
     public final String baseUrl;
     public final String email;
     public final String password;
+    public final String displayName;
     public final String browser;
     public final boolean headless;
     public final Duration timeout;
@@ -47,6 +48,9 @@ public final class TestConfig {
         baseUrl = normalizeBaseUrl(value(system, env, local, "base.url", "BASE_URL", ""));
         email = required(value(system, env, local, "test.email", "TEST_EMAIL", ""), "test.email / TEST_EMAIL").trim();
         password = required(value(system, env, local, "test.password", "TEST_PASSWORD", ""), "test.password / TEST_PASSWORD");
+        displayName = required(
+                value(system, env, local, "test.displayName", "TEST_DISPLAY_NAME", ""),
+                "test.displayName / TEST_DISPLAY_NAME").trim();
         browser = value(system, env, local, "browser", "BROWSER", "chrome").trim().toLowerCase(Locale.ROOT);
         if (!Set.of("chrome", "edge", "firefox").contains(browser)) {
             throw new IllegalArgumentException("browser musí byť chrome, edge alebo firefox.");
