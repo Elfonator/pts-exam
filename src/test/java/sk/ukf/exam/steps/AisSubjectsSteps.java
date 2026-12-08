@@ -31,12 +31,10 @@ public class AisSubjectsSteps {
     private static final By DETAIL_CLOSE = By.cssSelector("button.close-button");
     private static final By USER_MENU = By.cssSelector("a[title='Ďalšie možnosti']");
     private static final By LOGOUT = By.cssSelector("a[href='/ais/logout.do']");
-
     @Given("the AIS application is open")
     public void theAisApplicationIsOpen() {
         Ui.open();
     }
-
     @When("the user logs in with configured credentials")
     public void theUserLogsInWithConfiguredCredentials() {
         ScenarioContext ctx = ScenarioContext.get();
@@ -44,7 +42,6 @@ public class AisSubjectsSteps {
         Ui.type(PASSWORD, ctx.config.password);
         Ui.click(LOGIN_SUBMIT);
     }
-
     @Then("the displayed user name matches the configured display name")
     public void theDisplayedUserNameMatchesTheConfiguredDisplayName() {
         ScenarioContext ctx = ScenarioContext.get();
@@ -53,19 +50,16 @@ public class AisSubjectsSteps {
                 + "] actual=[" + shownName + "]");
         assertEquals(ctx.config.displayName, shownName);
     }
-
     @When("the user opens the subject list")
     public void theUserOpensTheSubjectList() {
         Ui.click(MY_SUBJECTS);
     }
-
     @Then("the subject list has at least 2 subjects")
     public void theSubjectListHasAtLeast2Subjects() {
         List<String> names = Ui.texts(SUBJECT_NAMES);
         System.out.println("Zoznam predmetov (" + names.size() + "): " + names);
         assertTrue(names.size() >= 2, "Zoznam má aspoň 2 predmety");
     }
-
     @When("the user saves the name of the first subject")
     public void theUserSavesTheNameOfTheFirstSubject() {
         WebElement first = Ui.at(SUBJECT_NAMES, 0);
@@ -73,12 +67,10 @@ public class AisSubjectsSteps {
         System.out.println("Uložený názov 1. predmetu: " + savedSubjectName);
         assertFalse(savedSubjectName.isBlank(), "Uložený názov nie je prázdny");
     }
-
     @When("the user opens the detail of the first subject")
     public void theUserOpensTheDetailOfTheFirstSubject() {
         Ui.at(SUBJECT_NAMES, 0).click();
     }
-
     @Then("the detail subject name matches the saved name")
     public void theDetailSubjectNameMatchesTheSavedName() {
         // ng-reflect-* can be truncated by Angular - use visible dialog text
@@ -88,13 +80,12 @@ public class AisSubjectsSteps {
         assertTrue(detailText.contains(savedSubjectName),
                 "Detail neobsahuje uložený názov predmetu");
     }
-
     @When("the user closes the subject detail")
     public void theUserClosesTheSubjectDetail() {
         Ui.click(DETAIL_CLOSE);
     }
 
-    // --- Voliteľné vyhľadávanie (niektoré účty nemajú Zápis predmetov) ---
+    // - Voliteľné vyhľadávanie (niektoré účty nemajú Zápis predmetov) -
     // By zapisPredmetov = By.xpath("//button[.//span[contains(normalize-space(.),'Zápis predmetov')]]");
     // By vyhladajPredmet = By.xpath("//button[.//span[contains(normalize-space(.),'Vyhľadaj predmet')]]");
     // By searchInput = By.cssSelector("section.search-section input.mat-mdc-input-element");
@@ -108,13 +99,11 @@ public class AisSubjectsSteps {
     // // filter beží live, bez submit tlačidla
     // WebElement found = Ui.withText(searchResultNames, savedSubjectName);
     // System.out.println("Nájdený predmet vo výsledkoch: " + found.getText().trim());
-
     @When("the user logs out")
     public void theUserLogsOut() {
         Ui.click(USER_MENU);
         Ui.click(LOGOUT);
     }
-
     @Then("the login form is visible")
     public void theLoginFormIsVisible() {
         Ui.visible(LOGIN);
